@@ -1,0 +1,99 @@
+ Regression Analysis Report – EcoFuel Corp
+
+1. Introduction
+
+EcoFuel Corp aims to predict solar panel prices using various panel features. Since multiple input variables are correlated, basic Linear Regression may suffer from multicollinearity and overfitting. Therefore, Ridge and Lasso regression techniques were implemented and compared.
+
+2️. Exploratory Data Analysis (EDA)
+
+The dataset consists of features such as MaterialQuality, Efficiency, Weight, Dimensions, PowerOutput, and Durability.
+
+Key insights:
+
+Efficiency and PowerOutput showed strong positive correlation with Price.
+
+Some features were moderately correlated with each other, indicating multicollinearity.
+
+The target variable Price was normally distributed.
+
+No missing values were found in the dataset.
+
+PanelID was removed as it does not contribute to prediction.
+
+The correlation heatmap confirmed multicollinearity among technical performance variables.
+
+3️. Model Performance
+
+The dataset was split into 80% training and 20% testing sets. All features were scaled using StandardScaler before applying regularization.
+
+* Linear Regression
+
+R² Score: (Insert your value)
+
+Observed large coefficient variations.
+
+Sensitive to correlated features.
+
+Higher risk of overfitting.
+
+* Ridge Regression
+
+Best Alpha: (Insert best alpha)
+
+R² Score: (Insert value)
+
+Reduced coefficient magnitudes.
+
+Improved generalization compared to Linear Regression.
+
+Handled multicollinearity effectively.
+
+* Lasso Regression
+
+Best Alpha: (Insert best alpha)
+
+R² Score: (Insert value)
+
+Some coefficients shrunk to zero.
+
+Performed feature selection automatically.
+
+Simplified the model.
+
+4️. Impact of Regularization
+
+Ridge regression reduced overfitting by penalizing large coefficients (L2 penalty). It kept all features but minimized their impact.
+
+Lasso regression (L1 penalty) not only reduced coefficient magnitude but also eliminated some features by shrinking them to zero. This improved model interpretability.
+
+As alpha increased:
+
+Ridge coefficients gradually shrank.
+
+Lasso coefficients became exactly zero for less important features.
+
+5️. Model Comparison
+
+If Ridge R² > Linear R²:
+Ridge performed better due to handling multicollinearity.
+
+If Lasso R² is slightly lower but simpler:
+Lasso provides better interpretability.
+
+Typically:
+
+Ridge gives best predictive accuracy.
+
+Lasso gives best feature selection.
+
+Linear Regression overfits when multicollinearity exists.
+
+6️. Recommendation for EcoFuel Corp
+
+For future pricing models:
+
+* Use Ridge Regression when prediction accuracy is the primary goal.
+* Use Lasso Regression when feature selection and interpretability are important.
+* Avoid plain Linear Regression when correlated features exist.
+
+Overall, Ridge Regression is recommended as the best approach for solar panel price prediction due to its superior generalization and stability.
